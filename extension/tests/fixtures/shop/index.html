@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Fixture Shop</title>
+<style>
+  body { font-family: system-ui, sans-serif; margin: 0; }
+  header { display: flex; gap: 12px; align-items: center; padding: 12px 16px; border-bottom: 1px solid #ddd; }
+  main { padding: 16px; display: grid; gap: 12px; max-width: 520px; }
+  .product { cursor: pointer; color: #1d4ed8; text-decoration: underline; }
+  .hidden { display: none; }
+</style>
+</head>
+<body>
+<!-- Local test page for ParityWright: 6 imperative WebMCP tools + 1 declarative form tool. -->
+<header>
+  <a href="/" id="home">Fixture Shop</a>
+  <button type="button" id="bag">Bag (0)</button>
+</header>
+<main>
+  <section id="list">
+    <h1>Phones</h1>
+    <a href="/p/nova-x1-5g" class="product" data-product="nova">Nova X1 5G</a>
+  </section>
+  <section id="product" class="hidden">
+    <h1>Nova X1 5G</h1>
+    <label for="storage">Storage</label>
+    <select id="storage">
+      <option value="gid://shopify/ProductVariant/50000000000101">128 GB</option>
+      <option value="gid://shopify/ProductVariant/50000000000102">256 GB</option>
+    </select>
+    <button type="button" id="add">Add to bag</button>
+  </section>
+  <form id="search" toolname="search_form" tooldescription="Search the shop by keyword">
+    <input name="q" placeholder="Search products">
+  </form>
+  <form id="login">
+    <label>Email <input type="email" name="email"></label>
+    <label>Password <input type="password" name="password"></label>
+    <label><input type="checkbox" name="remember"> Remember me</label>
+    <button type="submit">Sign in</button>
+  </form>
+</main>
+<script>
+  const cart = { id: null, lines: [] };
+  const variants = { 'gid://shopify/ProductVariant/50000000000101': 'Nova X1 5G / 128 GB', 'gid://shopify/ProductVariant/50000000000102': 'Nova X1 5G / 256 GB' };
+  const render = () => { document.getElementById('bag').textContent = `Bag (${cart.lines.reduce((n, l) => n + l.quantity, 0)})`; };
+  const show = (path) => {
+    const p = path.startsWith('/p/');
+    document.getElementById('list').classList.toggle('hidden', p);
+    document.getElementById('product').classList.toggle('hidden', !p);
+  };
+  document.querySelector('.product').addEventListener('click', (e) => { e.preventDefault(); history.pushState({}, '', '/p/nova-x1-5g'); show(location.pathname); });
+  window.addEventListener('popstate', () => show(location.pathname));
+  document.getElementById('add').addEventListener('click', () => {
+    const id = document.getElementById('storage').value;
+    if (!cart.id) cart.id = 'gid://shopify/Cart/1';
+    cart.lines.push({ id: 'line-' + (cart.lines.length + 1), variant: id, title: variants[id], quantity: 1 });
+    render();
+  });
+  document.getElementById('login').addEventListener('submit', (e) => e.preventDefault());
+  show(location.pathname);
+
+  const ok = (data) => ({ content: [{ type: 'text', text: JSON.stringify(data) }], structuredContent: data });
+  const err = (msg) => ({ content: [{ type: 'text', text: msg }], isError: true });
+  const tools = [
+    { name: 'search_catalog', description: 'Search products. Does not add to cart.', annotations: { readOnlyHint: true },
+      inputSchema: { type: 'object', properties: { query: { type: 'string' } }, required: ['query'] },
+      execute: async ({ query }) => ok({ products: [{ id: 'gid://shopify/Product/9100000000001', title: 'Nova X1 5G', variant_id: 'gid://shopify/ProductVariant/50000000000101' }].filter((p) => p.title.toLowerCase().includes(String(query).toLowerCase())) }) },
+    { name: 'get_product', description: 'Return a product and its variants.', annotations: { readOnlyHint: true },
+      inputSchema: { type: 'object', properties: { product_id: { type: 'string' } }, required: ['product_id'] },
+      execute: async () => ok({ variants: Object.entries(variants).map(([id, title]) => ({ id, title })) }) },
+    { name: 'create_cart', description: 'Create a cart for a shopper whose cart is empty. Line items name a ProductVariant GID.',
+      inputSchema: { type: 'object', properties: { cart: { type: 'object', properties: { line_items: { type: 'array', items: { type: 'object', properties: { item: { type: 'object', properties: { id: { type: 'string' } }, required: ['id'] }, quantity: { type: 'integer', minimum: 1 } }, required: ['item', 'quantity'] } } }, required: ['line_items'] } }, required: ['cart'] },
+      execute: async ({ cart: c }) => {
+        if (cart.lines.length) return err('cart_not_empty');
+        for (const li of c.line_items) { if (!variants[li.item.id]) return err('invalid_variant'); cart.lines.push({ id: 'line-' + (cart.lines.length + 1), variant: li.item.id, title: variants[li.item.id], quantity: li.quantity }); }
+        cart.id = 'gid://shopify/Cart/1'; render(); return ok({ cart_id: cart.id, item_count: cart.lines.length });
+      } },
+    { name: 'get_cart', description: 'Return the current cart.', annotations: { readOnlyHint: true }, inputSchema: { type: 'object', properties: {} },
+      execute: async () => ok({ cart_id: cart.id, item_count: cart.lines.reduce((n, l) => n + l.quantity, 0), lines: cart.lines }) },
+    { name: 'update_cart', description: 'Replace all cart lines (full replacement, quantity is absolute).',
+      inputSchema: { type: 'object', properties: { line_items: { type: 'array' } }, required: ['line_items'] },
+      execute: async ({ line_items }) => { cart.lines = line_items.map((li, i) => ({ id: 'line-' + (i + 1), variant: li.item.id, title: variants[li.item.id], quantity: li.quantity })); render(); return ok({ item_count: cart.lines.length }); } },
+    { name: 'cancel_cart', description: 'Remove all items in one step.', inputSchema: { type: 'object', properties: {} },
+      execute: async () => { const n = cart.lines.length; cart.lines = []; render(); return ok({ previous_item_count: n }); } },
+  ];
+  const mc = document.modelContext || navigator.modelContext;
+  if (mc && mc.registerTool) for (const t of tools) mc.registerTool(t);
+  console.log('[fixture] tools registered:', mc ? tools.length : 0);
+</script>
+</body>
+</html>

@@ -1,0 +1,56 @@
+@import "tailwindcss";
+
+/* ParityWright theme — mirrors src/sidepanel/theme/tokens.ts (tests/tokens.test.ts keeps them in sync). */
+@theme {
+  --color-ink: #14182B;
+  --color-ink-soft: #262B45;
+  --color-on-ink-muted: #C9CCE0;
+  --color-surface: #F7F8FB;
+  --color-card: #FFFFFF;
+  --color-line: #E3E6EE;
+  --color-muted: #5B6478;
+  --color-primary: #4F46E5;
+  --color-primary-hover: #3730A3;
+  --color-beam-ui: #4F46E5;
+  --color-beam-ui-tint: #EEEDFD;
+  --color-beam-webmcp: #0E7490;
+  --color-beam-webmcp-tint: #E3F1F4;
+  --color-beam-parity: #B45309;
+  --color-beam-parity-tint: #FBF0E4;
+  --color-beam-contract: #475569;
+  --color-beam-contract-tint: #EEF1F5;
+  --color-beam-agent: #7C3AED;
+  --color-beam-agent-tint: #F1EBFD;
+  --color-pass: #2E7D4F;
+  --color-pass-tint: #E8F3EC;
+  --color-warn: #8A5A12;
+  --color-warn-tint: #F6EEDF;
+  --color-fail: #B3261E;
+  --color-fail-tint: #FBE9E8;
+
+  --font-body: Inter, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, 'Cascadia Code', Consolas, monospace;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  @apply bg-surface text-ink font-body antialiased;
+  font-size: 13px;
+}
+
+/* One visible focus style for every keyboard-reachable element. */
+:where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+.spectrum-line {
+  height: 3px;
+  background: linear-gradient(90deg, #4F46E5, #0E7490, #2E7D4F, #B45309, #B3261E);
+}

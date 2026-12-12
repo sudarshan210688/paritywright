@@ -1,0 +1,319 @@
+{
+  "id": "sess-iframe",
+  "name": "Embedded Widget Demo",
+  "startUrl": "http://127.0.0.1:4317/fixtures/embedded-widget-demo/",
+  "tabId": 1957395958,
+  "startedAt": 0,
+  "status": "stopped",
+  "steps": [
+    {
+      "action": "navigate",
+      "url": "http://127.0.0.1:4317/fixtures/embedded-widget-demo/",
+      "ts": 32,
+      "frameId": 0,
+      "navCause": "start",
+      "id": "s1",
+      "seq": 1
+    },
+    {
+      "action": "selectOption",
+      "locator": {
+        "strategy": "role",
+        "value": "getByRole('combobox', { name: 'Quantity' })",
+        "alternates": [
+          "getByLabel('Quantity')",
+          "getByText('123')"
+        ]
+      },
+      "value": "2",
+      "url": "http://127.0.0.1:4317/fixtures/embedded-widget-demo/cart.html",
+      "ts": 2554,
+      "frameId": 5,
+      "id": "s2",
+      "seq": 2
+    },
+    {
+      "action": "click",
+      "locator": {
+        "strategy": "role",
+        "value": "getByRole('button', { name: 'Add to cart' })",
+        "alternates": [
+          "getByText('Add to cart')",
+          "locator('#add')"
+        ]
+      },
+      "url": "http://127.0.0.1:4317/fixtures/embedded-widget-demo/cart.html",
+      "ts": 2916,
+      "frameId": 5,
+      "id": "s3",
+      "seq": 3
+    },
+    {
+      "action": "click",
+      "locator": {
+        "strategy": "role",
+        "value": "getByRole('button', { name: 'Show reviews' })",
+        "alternates": [
+          "getByText('Show reviews')",
+          "locator('#more')"
+        ]
+      },
+      "url": "http://localhost:4317/fixtures/embedded-widget-demo/reviews.html",
+      "ts": 3285,
+      "frameId": 6,
+      "id": "s4",
+      "seq": 4
+    },
+    {
+      "action": "assert",
+      "locator": {
+        "strategy": "text",
+        "value": "getByText('Items in cart: 2')",
+        "alternates": [
+          "locator('#count')"
+        ]
+      },
+      "value": "Items in cart: 2",
+      "url": "http://127.0.0.1:4317/fixtures/embedded-widget-demo/cart.html",
+      "ts": 4315,
+      "frameId": 5,
+      "id": "s5",
+      "seq": 5
+    }
+  ],
+  "tools": [
+    {
+      "name": "get_store_info",
+      "description": "Return the store name and which widgets the page embeds.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {}
+      },
+      "annotations": {
+        "readOnly": true
+      },
+      "frameId": 0,
+      "source": "hook",
+      "url": "http://127.0.0.1:4317/fixtures/embedded-widget-demo/"
+    },
+    {
+      "name": "add_to_cart",
+      "description": "Add a product variant to the cart widget.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "variant_id": {
+            "type": "string",
+            "enum": [
+              "nova-x1-128"
+            ]
+          },
+          "quantity": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 3
+          }
+        },
+        "required": [
+          "variant_id",
+          "quantity"
+        ]
+      },
+      "frameId": 5,
+      "source": "hook",
+      "url": "http://127.0.0.1:4317/fixtures/embedded-widget-demo/cart.html"
+    },
+    {
+      "name": "get_cart",
+      "description": "Return the items in the cart widget.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {}
+      },
+      "annotations": {
+        "readOnly": true
+      },
+      "frameId": 5,
+      "source": "hook",
+      "url": "http://127.0.0.1:4317/fixtures/embedded-widget-demo/cart.html"
+    },
+    {
+      "name": "get_reviews",
+      "description": "Return product reviews and the average rating.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {}
+      },
+      "annotations": {
+        "readOnly": true
+      },
+      "frameId": 6,
+      "source": "hook",
+      "url": "http://localhost:4317/fixtures/embedded-widget-demo/reviews.html"
+    }
+  ],
+  "toolCalls": [
+    {
+      "id": "c1",
+      "tool": "get_reviews",
+      "input": {},
+      "output": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"count\":2,\"average\":4.5,\"reviews\":[{\"author\":\"Asha\",\"stars\":5,\"text\":\"Great battery.\"},{\"author\":\"Ravi\",\"stars\":4,\"text\":\"Good camera.\"}]}"
+          }
+        ],
+        "structuredContent": {
+          "count": 2,
+          "average": 4.5,
+          "reviews": [
+            {
+              "author": "Asha",
+              "stars": 5,
+              "text": "Great battery."
+            },
+            {
+              "author": "Ravi",
+              "stars": 4,
+              "text": "Good camera."
+            }
+          ]
+        }
+      },
+      "isError": false,
+      "ts": 3598,
+      "frameId": 6,
+      "afterStepId": "s4"
+    },
+    {
+      "id": "c2",
+      "tool": "get_cart",
+      "input": {},
+      "output": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"item_count\":2,\"lines\":[{\"variant_id\":\"nova-x1-128\",\"quantity\":2}]}"
+          }
+        ],
+        "structuredContent": {
+          "item_count": 2,
+          "lines": [
+            {
+              "variant_id": "nova-x1-128",
+              "quantity": 2
+            }
+          ]
+        }
+      },
+      "isError": false,
+      "ts": 3605,
+      "frameId": 5,
+      "afterStepId": "s4"
+    },
+    {
+      "id": "c3",
+      "tool": "get_store_info",
+      "input": {},
+      "output": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"store\":\"Embedded Widget Demo\",\"widgets\":[\"Cart widget\",\"Reviews\"]}"
+          }
+        ],
+        "structuredContent": {
+          "store": "Embedded Widget Demo",
+          "widgets": [
+            "Cart widget",
+            "Reviews"
+          ]
+        }
+      },
+      "isError": false,
+      "ts": 3608,
+      "frameId": 0,
+      "afterStepId": "s4"
+    }
+  ],
+  "mappings": [
+    {
+      "stepId": "s1",
+      "tool": null,
+      "input": null,
+      "confidence": 0.95,
+      "reason": "Navigation or assertion, not a business action.",
+      "model": "openai",
+      "confirmed": false
+    },
+    {
+      "stepId": "s2",
+      "tool": null,
+      "input": null,
+      "confidence": 0.9,
+      "reason": "Picks the variant for Add to bag.",
+      "foldedInto": "s3",
+      "model": "openai",
+      "confirmed": false
+    },
+    {
+      "stepId": "s3",
+      "tool": "add_to_cart",
+      "input": {
+        "variant_id": "nova-x1-128",
+        "quantity": 1
+      },
+      "confidence": 0.88,
+      "reason": "Add to cart in the cart widget.",
+      "model": "openai",
+      "confirmed": true
+    },
+    {
+      "stepId": "s4",
+      "tool": "get_reviews",
+      "input": {},
+      "confidence": 0.8,
+      "reason": "Showing reviews reads them.",
+      "model": "openai",
+      "confirmed": true
+    },
+    {
+      "stepId": "s5",
+      "tool": null,
+      "input": null,
+      "confidence": 0.95,
+      "reason": "Navigation or assertion, not a business action.",
+      "model": "openai",
+      "confirmed": false
+    }
+  ],
+  "parityPairs": [
+    {
+      "assertStepId": "s5",
+      "readTool": "get_cart",
+      "resultPath": "structuredContent.item_count"
+    }
+  ],
+  "frames": [
+    {
+      "frameId": 5,
+      "parentFrameId": 0,
+      "url": "http://127.0.0.1:4317/fixtures/embedded-widget-demo/cart.html",
+      "pageUrl": "http://127.0.0.1:4317/fixtures/embedded-widget-demo/",
+      "hop": {
+        "css": "iframe[title=\"Cart widget\"]"
+      }
+    },
+    {
+      "frameId": 6,
+      "parentFrameId": 0,
+      "url": "http://localhost:4317/fixtures/embedded-widget-demo/reviews.html",
+      "pageUrl": "http://127.0.0.1:4317/fixtures/embedded-widget-demo/",
+      "hop": {
+        "css": "iframe[title=\"Reviews\"]"
+      }
+    }
+  ],
+  "stoppedAt": 100
+}

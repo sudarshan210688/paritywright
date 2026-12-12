@@ -1,0 +1,190 @@
+{
+  "id": "sess-1",
+  "name": "Add to bag \u2014 Nova X1 5G",
+  "startUrl": "http://localhost:5173/",
+  "tabId": 1,
+  "startedAt": 0,
+  "stoppedAt": 10,
+  "status": "stopped",
+  "steps": [
+    {
+      "id": "s1",
+      "seq": 1,
+      "frameId": 0,
+      "action": "navigate",
+      "url": "http://localhost:5173/",
+      "ts": 1,
+      "navCause": "start"
+    },
+    {
+      "id": "s2",
+      "seq": 2,
+      "frameId": 0,
+      "action": "click",
+      "locator": {
+        "strategy": "role",
+        "value": "getByRole('link', { name: 'Nova X1 5G' })",
+        "alternates": []
+      },
+      "url": "http://localhost:5173/",
+      "ts": 2
+    },
+    {
+      "id": "s3",
+      "seq": 3,
+      "frameId": 0,
+      "action": "selectOption",
+      "locator": {
+        "strategy": "role",
+        "value": "getByRole('combobox', { name: 'Storage' })",
+        "alternates": [
+          "getByLabel('Storage')"
+        ]
+      },
+      "value": "128 GB",
+      "url": "http://localhost:5173/p/nova-x1-5g",
+      "ts": 3
+    },
+    {
+      "id": "s4",
+      "seq": 4,
+      "frameId": 0,
+      "action": "click",
+      "locator": {
+        "strategy": "role",
+        "value": "getByRole('button', { name: 'Add to bag' })",
+        "alternates": []
+      },
+      "url": "http://localhost:5173/p/nova-x1-5g",
+      "ts": 4
+    },
+    {
+      "id": "s5",
+      "seq": 5,
+      "frameId": 0,
+      "action": "assert",
+      "locator": {
+        "strategy": "role",
+        "value": "getByRole('button', { name: 'Bag (1)' })",
+        "alternates": []
+      },
+      "value": "Bag (1)",
+      "url": "http://localhost:5173/p/nova-x1-5g",
+      "ts": 5
+    }
+  ],
+  "tools": [
+    {
+      "name": "get_product",
+      "description": "Return a product and its variants.",
+      "inputSchema": {
+        "type": "object",
+        "required": [
+          "product_id"
+        ],
+        "properties": {
+          "product_id": {
+            "type": "string"
+          }
+        }
+      },
+      "annotations": {
+        "readOnly": true
+      },
+      "frameId": 0,
+      "source": "hook",
+      "url": "http://localhost:5173/"
+    },
+    {
+      "name": "create_cart",
+      "description": "Create a cart for a shopper whose cart is empty. Line items name a ProductVariant GID.",
+      "inputSchema": {
+        "type": "object",
+        "required": [
+          "cart"
+        ],
+        "properties": {
+          "cart": {
+            "type": "object",
+            "required": [
+              "line_items"
+            ],
+            "properties": {
+              "line_items": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "required": [
+                    "item",
+                    "quantity"
+                  ],
+                  "properties": {
+                    "item": {
+                      "type": "object",
+                      "required": [
+                        "id"
+                      ],
+                      "properties": {
+                        "id": {
+                          "type": "string"
+                        }
+                      }
+                    },
+                    "quantity": {
+                      "type": "integer",
+                      "minimum": 1
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "frameId": 0,
+      "source": "hook",
+      "url": "http://localhost:5173/"
+    },
+    {
+      "name": "get_cart",
+      "description": "Return the current cart.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {}
+      },
+      "annotations": {
+        "readOnly": true
+      },
+      "frameId": 0,
+      "source": "hook",
+      "url": "http://localhost:5173/"
+    }
+  ],
+  "toolCalls": [
+    {
+      "id": "c1",
+      "tool": "get_product",
+      "input": {
+        "product_id": "gid://shopify/Product/9100000000001"
+      },
+      "output": {
+        "variants": [
+          {
+            "id": "gid://shopify/ProductVariant/50000000000101",
+            "title": "Midnight Blue / 128 GB"
+          },
+          {
+            "id": "gid://shopify/ProductVariant/50000000000102",
+            "title": "Midnight Blue / 256 GB"
+          }
+        ]
+      },
+      "isError": false,
+      "ts": 2,
+      "frameId": 0,
+      "afterStepId": "s2"
+    }
+  ],
+  "mappings": [],
+  "parityPairs": []
+}

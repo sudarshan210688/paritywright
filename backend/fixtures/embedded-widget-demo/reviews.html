@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="data:,">
+<title>Reviews</title>
+<style>body { font-family: system-ui, sans-serif; margin: 12px; }</style>
+</head>
+<body>
+<h2>Reviews</h2>
+<button type="button" id="more">Show reviews</button>
+<ul id="list"></ul>
+<script>
+  const reviews = [{ author: 'Asha', stars: 5, text: 'Great battery.' }, { author: 'Ravi', stars: 4, text: 'Good camera.' }];
+  document.getElementById('more').addEventListener('click', () => {
+    document.getElementById('list').innerHTML = reviews.map((r) => `<li>${r.author}: ${r.stars} stars</li>`).join('');
+  });
+  const ok = (data) => ({ content: [{ type: 'text', text: JSON.stringify(data) }], structuredContent: data });
+  document.modelContext?.registerTool({
+    name: 'get_reviews',
+    description: 'Return product reviews and the average rating.',
+    annotations: { readOnlyHint: true },
+    inputSchema: { type: 'object', properties: {} },
+    execute: async () => ok({ count: reviews.length, average: 4.5, reviews }),
+  });
+</script>
+</body>
+</html>

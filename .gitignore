@@ -1,0 +1,46 @@
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+*.tsbuildinfo
+.vite/
+
+# Secrets: keys stay in backend/.env (never commit it)
+.env
+.env.*
+!.env.example
+
+# Chrome extension packaging (the .pem is the private signing key)
+*.pem
+*.crx
+*.zip
+
+# Tests and coverage
+coverage/
+test-results/
+playwright-report/
+blob-report/
+playwright/.cache/
+
+# Logs
+*.log
+npm-debug.log*
+
+# Editors and local tool settings
+.vscode/
+.idea/
+.claude/settings.local.json
+
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Release files to attach to a GitHub release (not committed)
+release/
+
+# Design notes (Architecture, plan, tasks, progress) stay local
+specs/
+
+# Generated test workspaces live outside the repo (WORKSPACE_DIR)

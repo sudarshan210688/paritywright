@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="data:,">
+<title>Cart widget</title>
+<style>body { font-family: system-ui, sans-serif; margin: 12px; } p { margin: 8px 0; }</style>
+</head>
+<body>
+<h2>Nova X1 5G</h2>
+<label for="qty">Quantity</label>
+<select id="qty"><option>1</option><option>2</option><option>3</option></select>
+<button type="button" id="add">Add to cart</button>
+<p id="count" role="status">Items in cart: 0</p>
+<script>
+  const lines = [];
+  const items = () => lines.reduce((n, l) => n + l.quantity, 0);
+  const render = () => { document.getElementById('count').textContent = `Items in cart: ${items()}`; };
+  const add = (variant_id, quantity) => { lines.push({ variant_id, quantity }); render(); };
+  document.getElementById('add').addEventListener('click', () => add('nova-x1-128', Number(document.getElementById('qty').value)));
+
+  const ok = (data) => ({ content: [{ type: 'text', text: JSON.stringify(data) }], structuredContent: data });
+  const mc = document.modelContext;
+  mc?.registerTool({
+    name: 'add_to_cart',
+    description: 'Add a product variant to the cart widget.',
+    inputSchema: { type: 'object', properties: { variant_id: { type: 'string', enum: ['nova-x1-128'] }, quantity: { type: 'integer', minimum: 1, maximum: 3 } }, required: ['variant_id', 'quantity'] },
+    execute: async ({ variant_id, quantity }) => { add(variant_id, quantity); return ok({ item_count: items() }); },
+  });
+  mc?.registerTool({
+    name: 'get_cart',
+    description: 'Return the items in the cart widget.',
+    annotations: { readOnlyHint: true },
+    inputSchema: { type: 'object', properties: {} },
+    execute: async () => ok({ item_count: items(), lines }),
+  });
+</script>
+</body>
+</html>

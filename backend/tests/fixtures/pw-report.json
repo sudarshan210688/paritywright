@@ -1,0 +1,338 @@
+{
+ "suites": [
+  {
+   "title": "contract.spec.ts",
+   "file": "contract.spec.ts",
+   "column": 0,
+   "line": 0,
+   "specs": [],
+   "suites": [
+    {
+     "title": "Fixture Shop \u2014 WebMCP contract",
+     "file": "contract.spec.ts",
+     "line": 171,
+     "column": 6,
+     "specs": [
+      {
+       "title": "search_catalog matches the contract",
+       "ok": true,
+       "tags": [],
+       "tests": [
+        {
+         "timeout": 60000,
+         "expectedStatus": "passed",
+         "projectId": "",
+         "projectName": "",
+         "results": [
+          {
+           "status": "passed",
+           "duration": 261,
+           "errors": []
+          }
+         ],
+         "status": "expected"
+        }
+       ],
+       "id": "90a218284ea7aefb289c-a5308e6fb732a1693c89",
+       "file": "contract.spec.ts",
+       "line": 173,
+       "column": 5
+      },
+      {
+       "title": "get_product matches the contract",
+       "ok": true,
+       "tags": [],
+       "tests": [
+        {
+         "timeout": 60000,
+         "expectedStatus": "passed",
+         "projectId": "",
+         "projectName": "",
+         "results": [
+          {
+           "status": "passed",
+           "duration": 189,
+           "errors": []
+          }
+         ],
+         "status": "expected"
+        }
+       ],
+       "id": "90a218284ea7aefb289c-7e4216ccc7a71360ada0",
+       "file": "contract.spec.ts",
+       "line": 173,
+       "column": 5
+      },
+      {
+       "title": "create_cart matches the contract",
+       "ok": true,
+       "tags": [],
+       "tests": [
+        {
+         "timeout": 60000,
+         "expectedStatus": "passed",
+         "projectId": "",
+         "projectName": "",
+         "results": [
+          {
+           "status": "passed",
+           "duration": 209,
+           "errors": []
+          }
+         ],
+         "status": "expected"
+        }
+       ],
+       "id": "90a218284ea7aefb289c-c29ef96dd7388bf907c4",
+       "file": "contract.spec.ts",
+       "line": 173,
+       "column": 5
+      },
+      {
+       "title": "get_cart matches the contract",
+       "ok": true,
+       "tags": [],
+       "tests": [
+        {
+         "timeout": 60000,
+         "expectedStatus": "passed",
+         "projectId": "",
+         "projectName": "",
+         "results": [
+          {
+           "status": "passed",
+           "duration": 149,
+           "errors": []
+          }
+         ],
+         "status": "expected"
+        }
+       ],
+       "id": "90a218284ea7aefb289c-830a6cd603a0163b042c",
+       "file": "contract.spec.ts",
+       "line": 173,
+       "column": 5
+      },
+      {
+       "title": "update_cart matches the contract",
+       "ok": true,
+       "tags": [],
+       "tests": [
+        {
+         "timeout": 60000,
+         "expectedStatus": "passed",
+         "projectId": "",
+         "projectName": "",
+         "results": [
+          {
+           "status": "passed",
+           "duration": 198,
+           "errors": []
+          }
+         ],
+         "status": "expected"
+        }
+       ],
+       "id": "90a218284ea7aefb289c-6b8644bcaca7c2a1f90e",
+       "file": "contract.spec.ts",
+       "line": 173,
+       "column": 5
+      },
+      {
+       "title": "cancel_cart matches the contract",
+       "ok": true,
+       "tags": [],
+       "tests": [
+        {
+         "timeout": 60000,
+         "expectedStatus": "passed",
+         "projectId": "",
+         "projectName": "",
+         "results": [
+          {
+           "status": "passed",
+           "duration": 194,
+           "errors": []
+          }
+         ],
+         "status": "expected"
+        }
+       ],
+       "id": "90a218284ea7aefb289c-649b096a58f9ffef8983",
+       "file": "contract.spec.ts",
+       "line": 173,
+       "column": 5
+      },
+      {
+       "title": "search_form matches the contract",
+       "ok": true,
+       "tags": [],
+       "tests": [
+        {
+         "timeout": 60000,
+         "expectedStatus": "passed",
+         "projectId": "",
+         "projectName": "",
+         "results": [
+          {
+           "status": "passed",
+           "duration": 180,
+           "errors": []
+          }
+         ],
+         "status": "expected"
+        }
+       ],
+       "id": "90a218284ea7aefb289c-367c5e57283a9a22c7fe",
+       "file": "contract.spec.ts",
+       "line": 173,
+       "column": 5
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "fixture-shop.parity.spec.ts",
+   "file": "fixture-shop.parity.spec.ts",
+   "column": 0,
+   "line": 0,
+   "specs": [
+    {
+     "title": "Fixture Shop \u2014 UI and WebMCP agree",
+     "ok": true,
+     "tags": [],
+     "tests": [
+      {
+       "timeout": 60000,
+       "expectedStatus": "passed",
+       "projectId": "",
+       "projectName": "",
+       "results": [
+        {
+         "status": "passed",
+         "duration": 342,
+         "errors": []
+        }
+       ],
+       "status": "expected"
+      }
+     ],
+     "id": "2bf5b65a46bce57e2355-89426f1a9388f4521941",
+     "file": "fixture-shop.parity.spec.ts",
+     "line": 32,
+     "column": 1
+    }
+   ]
+  },
+  {
+   "title": "fixture-shop.ui.spec.ts",
+   "file": "fixture-shop.ui.spec.ts",
+   "column": 0,
+   "line": 0,
+   "specs": [
+    {
+     "title": "Fixture Shop \u2014 UI",
+     "ok": true,
+     "tags": [],
+     "tests": [
+      {
+       "timeout": 60000,
+       "expectedStatus": "passed",
+       "projectId": "",
+       "projectName": "",
+       "results": [
+        {
+         "status": "passed",
+         "duration": 296,
+         "errors": []
+        }
+       ],
+       "status": "expected"
+      }
+     ],
+     "id": "ee37ee21e40f83a20544-e322c8027e36284d478c",
+     "file": "fixture-shop.ui.spec.ts",
+     "line": 9,
+     "column": 1
+    }
+   ]
+  },
+  {
+   "title": "fixture-shop.webmcp.spec.ts",
+   "file": "fixture-shop.webmcp.spec.ts",
+   "column": 0,
+   "line": 0,
+   "specs": [],
+   "suites": [
+    {
+     "title": "Fixture Shop \u2014 WebMCP",
+     "file": "fixture-shop.webmcp.spec.ts",
+     "line": 15,
+     "column": 6,
+     "specs": [
+      {
+       "title": "the page registers the tools this journey uses",
+       "ok": true,
+       "tags": [],
+       "tests": [
+        {
+         "timeout": 60000,
+         "expectedStatus": "passed",
+         "projectId": "",
+         "projectName": "",
+         "results": [
+          {
+           "status": "passed",
+           "duration": 149,
+           "errors": []
+          }
+         ],
+         "status": "expected"
+        }
+       ],
+       "id": "ba7179b7dd49533c35e3-d8decad1d4fad69f22c7",
+       "file": "fixture-shop.webmcp.spec.ts",
+       "line": 16,
+       "column": 3
+      },
+      {
+       "title": "the journey works through WebMCP tools",
+       "ok": true,
+       "tags": [],
+       "tests": [
+        {
+         "timeout": 60000,
+         "expectedStatus": "passed",
+         "projectId": "",
+         "projectName": "",
+         "results": [
+          {
+           "status": "passed",
+           "duration": 232,
+           "errors": []
+          }
+         ],
+         "status": "expected"
+        }
+       ],
+       "id": "ba7179b7dd49533c35e3-f4301a38324ffcc292c0",
+       "file": "fixture-shop.webmcp.spec.ts",
+       "line": 26,
+       "column": 3
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "errors": [],
+ "stats": {
+  "startTime": "2026-12-11T14:48:35.939Z",
+  "duration": 3380.117,
+  "expected": 11,
+  "skipped": 0,
+  "unexpected": 0,
+  "flaky": 0
+ }
+}
